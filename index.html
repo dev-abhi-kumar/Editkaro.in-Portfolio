@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editkaro.in Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #0f0f0f;
+      color: #f1f1f1;
+    }
+    header {
+      background: linear-gradient(135deg, #ff4b2b, #ff416c);
+      color: #fff;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 1.5rem;
+      gap: 0.5rem;
+    }
+    .filters button {
+      margin: 0.3rem;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 25px;
+      background: #222;
+      color: #fff;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+    }
+    .filters button:hover {
+      background: #ff416c;
+      transform: scale(1.05);
+    }
+    .portfolio {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      padding: 1rem 2rem;
+      animation: fadeIn 1s ease-in;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card {
+      background: #1a1a1a;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 6px 20px rgba(255,65,108,0.5);
+    }
+    .card img {
+      width: 100%;
+      display: block;
+      border-bottom: 2px solid #ff416c;
+    }
+    .card h3 {
+      margin: 0;
+      padding: 0.7rem;
+      background: #222;
+      text-align: center;
+      font-weight: 500;
+    }
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      animation: fadeIn 0.4s ease;
+    }
+    .lightbox iframe {
+      width: 80%;
+      height: 70%;
+      border: 5px solid #ff416c;
+      border-radius: 10px;
+    }
+    .lightbox span {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 2.5rem;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .lightbox span:hover {
+      color: #ff416c;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Editkaro.in Portfolio</h1>
+    <p>Showcasing our best edits & projects with style</p>
+  </header>
+
+  <div class="filters">
+    <button onclick="filterSelection('all')">All</button>
+    <button onclick="filterSelection('short')">Short Videos</button>
+    <button onclick="filterSelection('long')">Long Videos</button>
+    <button onclick="filterSelection('gaming')">Gaming</button>
+    <button onclick="filterSelection('football')">Football</button>
+    <button onclick="filterSelection('ads')">Ads</button>
+    <button onclick="filterSelection('anime')">Anime</button>
+  </div>
+
+  <div class="portfolio">
+    <div class="card short" data-video="https://www.youtube.com/embed/tgbNymZ7vqY">
+      <img src="https://img.youtube.com/vi/tgbNymZ7vqY/hqdefault.jpg" />
+      <h3>Short Video Edit</h3>
+    </div>
+    <div class="card long" data-video="https://www.youtube.com/embed/ScMzIvxBSi4">
+      <img src="https://img.youtube.com/vi/ScMzIvxBSi4/hqdefault.jpg" />
+      <h3>Long Form Video</h3>
+    </div>
+    <div class="card gaming" data-video="https://www.youtube.com/embed/LXb3EKWsInQ">
+      <img src="https://img.youtube.com/vi/LXb3EKWsInQ/hqdefault.jpg" />
+      <h3>Gaming Edit</h3>
+    </div>
+    <div class="card football" data-video="https://www.youtube.com/embed/aqz-KE-bpKQ">
+      <img src="https://img.youtube.com/vi/aqz-KE-bpKQ/hqdefault.jpg" />
+      <h3>Football Edit</h3>
+    </div>
+    <div class="card ads" data-video="https://www.youtube.com/embed/5O0YDHiosD0">
+      <img src="https://img.youtube.com/vi/5O0YDHiosD0/hqdefault.jpg" />
+      <h3>Ad Campaign</h3>
+    </div>
+    <div class="card anime" data-video="https://www.youtube.com/embed/K4TOrB7at0Y">
+      <img src="https://img.youtube.com/vi/K4TOrB7at0Y/hqdefault.jpg" />
+      <h3>Anime Edit</h3>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <span onclick="closeLightbox()">&times;</span>
+    <iframe id="lightboxVideo" src="" frameborder="0" allowfullscreen></iframe>
+  </div>
+
+  <script>
+    function filterSelection(category) {
+      let cards = document.querySelectorAll('.card');
+      if (category === 'all') {
+        cards.forEach(c => {
+          c.style.display = 'block';
+          c.style.animation = 'fadeIn 0.6s';
+        });
+      } else {
+        cards.forEach(c => {
+          if (c.classList.contains(category)) {
+            c.style.display = 'block';
+            c.style.animation = 'fadeIn 0.6s';
+          } else {
+            c.style.display = 'none';
+          }
+        });
+      }
+    }
+
+    // Lightbox
+    const cards = document.querySelectorAll('.card');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxVideo = document.getElementById('lightboxVideo');
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        const videoSrc = card.getAttribute('data-video');
+        lightboxVideo.src = videoSrc + "?autoplay=1";
+        lightbox.style.display = 'flex';
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.style.display = 'none';
+      lightboxVideo.src = '';
+    }
+  </script>
+</body>
+</html>
+
